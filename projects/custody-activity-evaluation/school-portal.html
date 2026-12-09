@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学校端 · 活动管理</title>
+<link rel="stylesheet" href="portal.css">
+<script src="portal-shell.js" defer></script>
+<script src="role-switcher.js" defer></script>
+<link rel="stylesheet" href="school-evaluation.css">
+<script src="school-evaluation.js" defer></script>
+<script src="school-portal.js" defer></script>
+</head>
+<body>
+<header></header><aside></aside>
+<main>
+  <div class="breadcrumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 10 9-8 9 8M5 9v12h14V9M10 21v-7h4v7"/></svg><span>/</span><span>活动管理</span></div>
+  <form class="panel filter-panel" id="school-filters">
+    <label class="filter-field"><span>活动确认状态</span><select id="confirmation"><option value="">全部</option><option>已确认</option><option>待确认</option></select></label>
+    <label class="filter-field"><span>活动状态</span><select id="activity-status"><option value="">请选择活动状态</option><option>进行中</option><option>已结束</option></select></label>
+    <label class="filter-field"><span>活动名称</span><input id="activity-name" type="search" placeholder="请输入活动名称进行查找"></label>
+    <div class="filter-actions"><button class="btn" type="reset">重置</button><button class="btn primary" type="submit">查询</button></div>
+  </form>
+  <div class="activity-count" id="activity-count" aria-live="polite"></div>
+  <div class="activity-grid" id="activity-grid"></div>
+  <div class="pagination"><span id="activity-total"></span><button class="page" aria-label="第1页" aria-current="page">1</button><span>10 条/页</span></div>
+</main>
+<button class="side-code" data-code="家长小程序码">家长小程序码 «</button><button class="side-code teacher" data-code="教师小程序码">教师小程序码 «</button>
+<dialog id="school-dialog" aria-labelledby="school-dialog-title"><div class="dialog-head"><span id="school-dialog-title"></span><button class="dialog-close" data-close aria-label="关闭弹窗">×</button></div><div class="dialog-body" id="school-dialog-body"></div><div class="dialog-foot" id="school-dialog-foot"></div></dialog>
+</body>
+</html>

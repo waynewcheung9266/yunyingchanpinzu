@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教师端小程序 · 活动</title>
+<link rel="stylesheet" href="teacher-miniapp.css">
+<script src="role-switcher.js" defer></script>
+<script src="school-evaluation.js" defer></script>
+<script src="teacher-activities.js" defer></script>
+<script src="teacher-miniapp.js" defer></script>
+</head>
+<body>
+<header class="project-header"><span class="project-brand">教师端小程序</span><div class="account"></div></header>
+<main class="mobile-preview"><div class="mini-phone">
+<div class="mini-scroll" id="mini-list-scroll"><div class="teacher-profile"><div class="teacher-avatar" aria-hidden="true">🐯</div><strong>张伟老师</strong><button class="scan-button" id="teacher-scan" aria-label="扫一扫"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M3 12h18"/></svg></button></div>
+<form class="mini-search" id="teacher-search"><input id="teacher-keyword" type="search" aria-label="活动名称" placeholder="请输入活动名称搜索"><button type="submit">搜索</button></form><div class="mini-activities" id="teacher-activities"></div></div>
+<nav class="mini-bottom-nav" aria-label="小程序导航"><button disabled><span class="nav-symbol">▱</span><span>课程</span></button><button disabled><span class="nav-symbol">▢</span><span>事务</span></button><button class="active" aria-current="page"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><ellipse cx="9" cy="10" rx="6" ry="8"/><ellipse cx="20" cy="15" rx="5" ry="6"/><path d="m9 17 2 10h2l-2-10m9 4 1 6h2l-1-6"/></svg><span>活动</span></button><button disabled><span class="nav-symbol">◫</span><span>课后</span></button><button disabled><span class="nav-symbol">◉</span><span>我的</span></button></nav>
+</div></main>
+<dialog class="mini-message" id="teacher-message"><h2 id="teacher-message-title"></h2><p id="teacher-message-content"></p><button id="teacher-message-close">关闭</button></dialog>
+</body>
+</html>
