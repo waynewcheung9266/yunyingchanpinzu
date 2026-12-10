@@ -36,7 +36,7 @@
     document.body.append(node); setTimeout(() => node.remove(), 2400);
   };
   function render() {
-    const confirmation = document.querySelector('#confirmation').value;
+    const confirmation = document.querySelector('#confirmation')?.value || '';
     const status = document.querySelector('#activity-status').value;
     const keyword = document.querySelector('#activity-name').value.trim();
     const orgNames = a => SchoolEvaluation.organizationsForActivity(a).map(o => o.name);
