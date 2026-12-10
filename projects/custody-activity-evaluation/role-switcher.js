@@ -17,8 +17,7 @@
   nav.setAttribute('aria-label', '切换使用端');
   nav.innerHTML = [
     ['bureau', '教育局端', 'index.html'],
-    ['school', '学校端', 'school-portal.html'],
-    ['teacher', '教师端小程序', 'teacher-miniapp.html']
+    ['school', '学校端', 'school-agency.html']
   ].map(([id, label, href]) => `<a href="${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   const header = document.querySelector('header');
   header.insertBefore(nav, header.querySelector('.account'));
