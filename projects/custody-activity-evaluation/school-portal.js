@@ -39,17 +39,24 @@
     const confirmation = document.querySelector('#confirmation').value;
     const status = document.querySelector('#activity-status').value;
     const keyword = document.querySelector('#activity-name').value.trim();
-    const rows = activities.filter(a => (!confirmation || a.confirmation === confirmation) && (!status || a.status === status) && a.name.includes(keyword));
+    const orgNames = a => SchoolEvaluation.organizationsForActivity(a).map(o => o.name);
+    const rows = activities.filter(a => {
+      const state = isAgency ? (SchoolAgencyEvaluation.isComplete(a) ? '已评价' : '未评价') : a.status;
+      const hit = isAgency ? orgNames(a).some(n => n.includes(keyword)) : a.name.includes(keyword);
+      return (!confirmation || a.confirmation === confirmation) && (!status || state === status) && hit;
+    });
     document.querySelector('#activity-count').textContent = `共计 ${rows.length} 个活动`;
     document.querySelector('#activity-total').textContent = `共 ${rows.length} 条数据`;
     grid.innerHTML = rows.length ? rows.map(a => {
       const agencyDone = isAgency && SchoolAgencyEvaluation.isComplete(a);
       const stateLabel = isAgency ? (agencyDone ? '已评价' : '未评价') : a.status;
       const stateClass = isAgency ? (agencyDone ? '' : ' ended') : (a.status === '已结束' ? ' ended' : '');
+      const metaLabel = isAgency ? '机构' : '适用';
+      const metaText = isAgency ? orgNames(a).join('、') : a.grades;
       const actions = isAgency
         ? `<div class="card-actions agency-card-actions"><button class="btn primary" data-action="agency" data-id="${a.id}">${agencyDone ? '查看评价' : '评价机构'}</button></div>`
         : `<div class="card-actions"><button class="btn primary" data-action="teacher" data-id="${a.id}">配置带队老师</button><button class="btn primary" data-action="evaluation" data-id="${a.id}">${SchoolEvaluation.isComplete(a)?'查看评价':a.evaluation?'继续评价':'评价活动'}</button><button class="link-btn" data-action="detail" data-id="${a.id}">查看 ›</button></div>`;
-      return `<article class="activity-card"><div class="card-body"><div class="cover" role="img" aria-label="${escapeHtml(a.name)}封面" style="--x:${a.cover[0]};--y:${a.cover[1]}"><span class="status${stateClass}">${stateLabel}</span></div><h2 class="activity-name" title="${escapeHtml(a.name)}">${escapeHtml(a.name)}</h2><p class="card-meta">活动时间：${a.start} 至 ${a.end}</p><p class="card-meta" title="适用：${a.grades}">适用：${a.grades}</p></div>${actions}</article>`;
+      return `<article class="activity-card"><div class="card-body"><div class="cover" role="img" aria-label="${escapeHtml(a.name)}封面" style="--x:${a.cover[0]};--y:${a.cover[1]}"><span class="status${stateClass}">${stateLabel}</span></div><h2 class="activity-name" title="${escapeHtml(a.name)}">${escapeHtml(a.name)}</h2><p class="card-meta">活动时间：${a.start} 至 ${a.end}</p><p class="card-meta" title="${metaLabel}：${escapeHtml(metaText)}">${metaLabel}：${escapeHtml(metaText)}</p></div>${actions}</article>`;
     }).join('') : '<div class="empty">暂无符合筛选条件的活动</div>';
   }
   const summary = a => `<div class="summary"><p>活动名称：${escapeHtml(a.name)}</p><p>活动时间：${a.start} 至 ${a.end}</p><p>活动状态：${a.status}</p></div>`;
