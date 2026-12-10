@@ -2,7 +2,12 @@
   const key='school-agency-evaluations-v1';
   const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function read(){try{const data=JSON.parse(localStorage.getItem(key)||'{}');return data&&typeof data==='object'&&!Array.isArray(data)?data:{};}catch{return {};}}
-  function open(activity){
+  function isComplete(activity){
+    const camps=SchoolEvaluation.campsForActivity(activity);
+    const evaluations=read()[activity.id]||activity.evaluation?.organizations||{};
+    return [...new Set(camps.map(camp=>camp.organizationId))].every(id=>evaluations[id]);
+  }
+  function open(activity,onSave){
     const dialog=document.querySelector('#school-dialog');
     const body=document.querySelector('#school-dialog-body');
     const foot=document.querySelector('#school-dialog-foot');
@@ -46,11 +51,11 @@
         if(missing||!ready.length){body.querySelector('#agency-error').textContent='请选择机构评价星级后提交。';return;}
         const next={...evaluations,...Object.fromEntries(ready.map(id=>[id,structuredClone(drafts[id])]))};
         try{const stored=read();stored[activity.id]=next;localStorage.setItem(key,JSON.stringify(stored));}catch{body.querySelector('#agency-error').textContent='保存失败，请检查浏览器存储后重试。';return;}
-        evaluations=next;const remaining=camps.find(c=>!evaluations[c.organizationId]);if(!remaining){dialog.close();return;}selectedCamp=remaining.id;pickCamp();
+        evaluations=next;const remaining=camps.find(c=>!evaluations[c.organizationId]);if(!remaining){onSave?.();dialog.close();return;}selectedCamp=remaining.id;pickCamp();
       };
       show();
     }
     pickCamp();
   }
-  window.SchoolAgencyEvaluation={open};
+  window.SchoolAgencyEvaluation={open,isComplete};
 })();
